@@ -71,7 +71,6 @@ build:
   - 'mvn clean install                        # build all modules'
   - 'mvn quarkus:dev -pl app                  # dev mode (hot-reload Java + TypeScript)'
   notes:
-  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.'
   - '**Frontend:** Quinoa runs `npm install` and `npm run build` during Maven build.'
   - '**Use `mvn` not `./mvnw`** — wrapper not configured.'
 repo_sections:
@@ -84,8 +83,7 @@ repo_sections:
 
     records, it belongs in the foundation.
 
-
-    ---'
+    '
 critical_gotchas:
 - '**`@DefaultBean` displacement pattern.** `PrReviewService @DefaultBean` is never deleted — each layer adds an `@ApplicationScoped`
   implementation that takes CDI priority. Deleting the baseline breaks the displacement chain.'

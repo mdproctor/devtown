@@ -106,8 +106,6 @@ mvn clean install                        # build all modules
 mvn quarkus:dev -pl app                  # dev mode (hot-reload Java + TypeScript)
 ```
 
-**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.
-
 **Frontend:** Quinoa runs `npm install` and `npm run build` during Maven build.
 
 **Use `mvn` not `./mvnw`** — wrapper not configured.
@@ -123,7 +121,6 @@ software engineering concepts (PRs, commits, CI, code review, merge queues, GitH
 it belongs here. If it is purely about actors, trust, commitments, cases, or audit
 records, it belongs in the foundation.
 
----
 
 ---
 
