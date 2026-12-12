@@ -541,7 +541,7 @@ casehub-devtown
   -> casehub-connectors          (Slack/Teams for review assignments and failures)
   -> casehub-platform-memory-inmem (in-memory CaseMemoryStore for @QuarkusTest isolation)
   -> casehub-platform-oidc       (OidcCurrentPrincipal, @RolesAllowed enforcement)
-  -> casehub-work-engine-adapter (ActionRiskClassifier oversight gate)
+  -> casehub-engine-work-adapter (ActionRiskClassifier oversight gate)
   -> casehub-platform-config     (PreferenceProvider for routing/trust/risk preferences)
   -> casehub-neocortex           (CaseMemoryStore for CBR and contributor history)
   -> casehub-agency              (TrustRoutingRequirement for compliance)
