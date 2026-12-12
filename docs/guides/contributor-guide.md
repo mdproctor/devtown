@@ -8,13 +8,14 @@
 
 ## Module Architecture
 
-Six Maven modules with a strict dependency rule: domain has zero framework imports; Quarkus lives only in `app`.
+Seven Maven modules with a strict dependency rule: domain has zero framework imports; Quarkus lives only in `app`.
 
 ```
 domain  <--  review  <--  app
 domain  <--  queue   <--  app
 domain  <--  merge   <--  app
              github  <--  app
+templates/pr-review  (standalone)
 ```
 
 | Module | Tier | Dependency rule |
@@ -25,6 +26,7 @@ domain  <--  merge   <--  app
 | `merge` | Port layer | Merge queue port interfaces. Pure Java |
 | `github` | Adapter layer | GitHub-specific adapters. Depends on domain + review ports. Uses Quarkus REST client |
 | `app` | Runtime assembly | All CDI wiring, REST resources, MCP tools, persistence, notification bridges. Depends on everything |
+| `templates/pr-review` | Standalone | PR review YAML case templates — reusable case definitions for the review workflow |
 
 ---
 
@@ -89,7 +91,7 @@ Per-capability policies:
 
 ## Trust Feedback Closed Loop
 
-`report_incident` MCP tool (`DevtownMcpTools`): reports a production incident against a merged PR -- writes FLAGGED attestation against the reviewer's trust score.
+`report_incident` MCP tool (`GovernanceMutationResolver`): reports a production incident against a merged PR -- writes FLAGGED attestation against the reviewer's trust score.
 
 Parameters: repository, prNumber, incidentId, severity (LOW/MEDIUM/HIGH/CRITICAL), description, reviewCapability, caseId (optional).
 
