@@ -1,0 +1,97 @@
+name: casehub-devtown
+stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
+github: casehubio/devtown
+work_tracking: true
+routing:
+- artifact: adr
+  destination: project
+  notes: '`docs/adr/` — promoted at epic close'
+- artifact: specs
+  destination: project
+  notes: '`docs/specs/` — promoted at epic close'
+- artifact: blog
+  destination: project
+  notes: '`docs/blog/` — promoted at work end'
+- artifact: plans
+  destination: workspace
+  notes: stay permanently
+- artifact: design journal
+  destination: workspace
+  notes: JOURNAL.md stays permanently
+- artifact: snapshots
+  destination: workspace
+  notes: stay permanently
+- artifact: handover
+  destination: workspace
+documentation_index:
+- topic: Module architecture (domain/review/queue/merge/app)
+  document: docs/guides/contributor-guide.md
+  section: §Module Architecture
+- topic: CDI displacement chain
+  document: docs/guides/contributor-guide.md
+  section: §CDI Displacement Chain
+- topic: Trust-weighted routing
+  document: docs/guides/contributor-guide.md
+  section: §Trust-Weighted Routing
+- topic: CBR implementation
+  document: docs/guides/contributor-guide.md
+  section: §CBR Implementation Details
+- topic: Merge queue internals
+  document: docs/guides/contributor-guide.md
+  section: §Merge Queue Internals
+- topic: Compliance & ledger architecture
+  document: docs/guides/contributor-guide.md
+  section: §Compliance Architecture
+- topic: Reviewer agents (stub + LLM)
+  document: docs/guides/contributor-guide.md
+  section: §Reviewer Agents
+- topic: SPI extension points
+  document: docs/guides/contributor-guide.md
+  section: §SPI Extension Points
+- topic: Capability vocabulary & trust dimensions
+  document: docs/guides/consumer-guide.md
+  section: §Capability Vocabulary
+- topic: REST API & MCP tools
+  document: docs/guides/consumer-guide.md
+  section: §REST API, §MCP Tools
+- topic: CasePlanModel definitions
+  document: docs/guides/consumer-guide.md
+  section: §CasePlanModel Definitions
+- topic: Merge queue consumer guide
+  document: docs/guides/consumer-guide.md
+  section: §Merge Queue
+- topic: Gastown comparison
+  document: docs/gastown-casehub-analysis-v2.md
+  section: —
+- topic: Orchestration advantages
+  document: docs/orchestration-advantages.md
+  section: —
+build:
+  commands:
+  - 'mvn clean install                        # build all modules'
+  - 'mvn quarkus:dev -pl app                  # dev mode (hot-reload Java + TypeScript)'
+  notes:
+  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.'
+  - '**Frontend:** Quinoa runs `npm install` and `npm run build` during Maven build.'
+  - '**Use `mvn` not `./mvnw`** — wrapper not configured.'
+repo_sections:
+- title: Application Layer Rule
+  content: 'This is an application, not a framework. If the capability requires knowledge of
+
+    software engineering concepts (PRs, commits, CI, code review, merge queues, GitHub),
+
+    it belongs here. If it is purely about actors, trust, commitments, cases, or audit
+
+    records, it belongs in the foundation.
+
+
+    ---'
+critical_gotchas:
+- '**`@DefaultBean` displacement pattern.** `PrReviewService @DefaultBean` is never deleted — each layer adds an `@ApplicationScoped`
+  implementation that takes CDI priority. Deleting the baseline breaks the displacement chain.'
+- '**Port interface lives in `review/`, not `app/`.** `PrReviewApplicationService` in `app/` creates a module dependency cycle.'
+- '**Engine SPIs use `@ApplicationScoped` subclasses, not `selected-alternatives`.** `selected-alternatives` does not activate
+  beans during `quarkus:build`.'
+- '**Pre-seed all parallel check keys in HITL tests.** Null check keys cause silent assertion failures (PP-20260521-134c38).'
+repo_key: devtown
+project_type: java
