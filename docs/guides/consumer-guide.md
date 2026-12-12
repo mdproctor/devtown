@@ -19,16 +19,17 @@ This is the CaseHub answer to Gastown -- same domain (software engineering coord
 
 ## Module Structure
 
-Six Maven modules, ordered by dependency:
+Seven Maven modules, ordered by dependency:
 
 | Module | Package root | Responsibility |
 |--------|-------------|----------------|
-| `domain` | `io.casehub.devtown.domain` | Pure Java domain model -- zero framework imports, zero JPA. Capability tags, trust dimensions, routing policies, CBR similarity model, SLA types, preference keys |
+| `domain` | `io.casehub.devtown.domain` | Pure Java domain model -- zero framework imports, zero JPA. Capability tags, trust dimensions (ReviewerTrustDimension, ContributorTrustDimension), routing policies, CBR similarity model, SLA types, preference keys |
 | `review` | `io.casehub.devtown.review` | Port interfaces, case definition YAML, CBR retrieval SPI, compliance types, notification events, SLA calibration store SPI. Depends on domain; no Quarkus |
 | `queue` | `io.casehub.devtown.queue` | Merge queue domain -- batch composition, priority calculation, bisection strategies, risk assessment. Pure Java; no Quarkus |
 | `merge` | `io.casehub.devtown.merge` | Merge queue port interfaces -- `MergeQueuePort`, `MergeQueueStore`, queue entry/batch records. Pure Java |
 | `github` | `io.casehub.devtown.github` | GitHub integration -- webhook handler, CI status client, merge client, revert client, batch branch management, payload mapping, signature verification |
-| `app` | `io.casehub.devtown.app` | Quarkus runtime assembly -- all CDI wiring, REST resources, MCP tools, persistence adapters, notification bridges, trust routing, governance workbench |
+| `app` | `io.casehub.devtown.app` | Quarkus runtime assembly -- all CDI wiring, REST resources, MCP tools (split across resolver classes in `app/mcp/`), persistence adapters, notification bridges, trust routing, governance workbench |
+| `templates/pr-review` | `io.casehub.devtown.templates` | PR review case template -- reusable case definition YAML + supporting configuration |
 
 ---
 
@@ -101,7 +102,7 @@ All 14 capabilities are registered in `DevtownCapabilityRegistry`.
 
 ## Trust Dimensions
 
-`DevtownTrustDimension` defines four quality dimensions for trust scoring:
+`ReviewerTrustDimension` defines four quality dimensions for reviewer trust scoring (renamed from `DevtownTrustDimension`). A separate `ContributorTrustDimension` provides per-domain contributor trust splitting (#178).
 
 | Dimension | String value | Meaning |
 |-----------|-------------|---------|
@@ -237,7 +238,7 @@ All governance endpoints are under `/api/governance` and currently `@PermitAll`:
 
 ## MCP Tools
 
-`DevtownMcpTools` exposes 22 MCP tools via `quarkus-mcp-server`:
+MCP tools are split across resolver classes in `app/mcp/`: `GovernanceQueryResolver`, `GovernanceMutationResolver`, `MemoryQueryResolver`, `ReasoningQueryResolver`. 22 tools exposed via `quarkus-mcp-server`:
 
 ### Read Tools
 
